@@ -18,6 +18,28 @@ st.set_page_config(
     layout="wide",
 )
 
+# ─── Password Gate ────────────────────────────────────────────────────────────
+
+APP_PASSWORD = os.getenv("APP_PASSWORD", "landscape2026")
+
+if "authenticated" not in st.session_state:
+    st.session_state.authenticated = False
+
+if not st.session_state.authenticated:
+    st.title("🌿 景观设计 AI 顾问")
+    st.divider()
+    col1, col2, col3 = st.columns([1, 1, 1])
+    with col2:
+        st.subheader("请输入访问密码")
+        pwd = st.text_input("密码", type="password", placeholder="请输入密码")
+        if st.button("进入", use_container_width=True):
+            if pwd == APP_PASSWORD:
+                st.session_state.authenticated = True
+                st.rerun()
+            else:
+                st.error("密码错误，请重试")
+    st.stop()
+
 # ─── Session State Init ───────────────────────────────────────────────────────
 
 def init_session():
